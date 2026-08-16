@@ -1,9 +1,10 @@
 # Rosh Studio
 
-**One script, many worlds.**
+**A universal control language for live systems. One script, many worlds.**
 
-Rosh is a plain-English language for building interactive programs — games,
-simulations, 3D scenes, and Scratch projects — from a single source file.
+Rosh is a plain-English language for describing behaviour once and running
+it across targets — terminal, browser, game engine, 3D, and live networked
+worlds — from a single source file.
 
 ```
 create object ball
@@ -25,7 +26,7 @@ Export it as a Scratch `.sb3`. Same code, different worlds.
 
 | Repo | Description | Licence |
 |------|-------------|---------|
-| [rosh-lang](https://github.com/rosh-studio/rosh-lang) | Compiler, parser, runtime, and targets | Rosh-BSL → Apache 2.0 (2029) |
+| [rosh-lang](https://github.com/rosh-studio/rosh-lang) | Compiler, parser, runtime, and targets | MIT |
 | [rosh-mcp](https://github.com/rosh-studio/rosh-mcp) | MCP server — give any AI the power to create Rosh programs | MIT |
 
 ---
@@ -37,8 +38,9 @@ Export it as a Scratch `.sb3`. Same code, different worlds.
 **Terminal:**
 ```bash
 uv tool install rosh-lang
-rosh new game my-game
-rosh my-game.rosh --target web --run
+printf 'print "hello world"\n' > hello.rosh
+rosh hello.rosh                      # terminal
+rosh hello.rosh --target web --run   # browser
 ```
 
 ---
@@ -51,18 +53,15 @@ rosh my-game.rosh --target web --run
 | `web` | Self-contained HTML page |
 | `phaser` | Phaser 3 game |
 | `threejs` | Three.js 3D scene |
-| `scratch` | Scratch 3 `.sb3` |
+| `world` | Live networked 3D/2D world (persistent server, multiple viewers) |
+| `scratch` | Scratch 3 `.sb3` export |
 
 ---
 
 ## Licence
 
-`rosh-lang` is released under the **Rosh Business Source License (Rosh-BSL)** —
-free for personal use, education, open-source projects, and non-commercial
-research. Converts to Apache 2.0 on 2 May 2029.
-See [LICENSE](https://github.com/rosh-studio/rosh-lang/blob/main/LICENSE).
-
-`rosh-mcp` is MIT.
+`rosh-lang` and `rosh-mcp` are both released under the **MIT Licence**.
+See each repository's `LICENSE` file.
 
 ---
 
