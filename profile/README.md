@@ -1,4 +1,4 @@
-# Rosh Studio
+# Rosh, by Roger Dubar
 
 **A universal control language for live systems. One script, many worlds.**
 
